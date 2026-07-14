@@ -1,0 +1,22 @@
+{
+  "name": "iTrack Absensi Internship",
+  "short_name": "iTrack",
+  "description": "Mockup fungsional modul absensi iTrack dengan selfie, GPS, radius, riwayat, dan kalender.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2f7fa",
+  "theme_color": "#087ea4",
+  "lang": "id-ID",
+  "categories": ["productivity", "business"],
+  "icons": [
+    {
+      "src": "https://ik.imagekit.io/logojkdiy/ITrack.png?updatedAt=1780625610938",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#087ea4">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="iTrack Absensi">
+  <title>iTrack Absensi</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <button id="installButton" class="install-button hidden" type="button">Pasang aplikasi</button>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">iT</div>
+        <div><strong>iTrack</strong><span>Absensi Internship</span></div>
+      </div>
+      <div class="user-card">
+        <div class="avatar">MK</div>
+        <div><strong>Mohamad Nur Khafid</strong><span>Peserta Internship</span></div>
+      </div>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <button class="active" data-view="beranda"><i>⌂</i><span>Beranda</span></button>
+        <button data-view="riwayat"><i>◷</i><span>Riwayat</span></button>
+        <button data-view="kalender"><i>▦</i><span>Kalender</span></button>
+        <button data-view="profil"><i>◎</i><span>Profil</span></button>
+      </nav>
+      <div class="office-box"><span>Kantor</span><strong>OJK Daerah Istimewa Yogyakarta</strong><small>Radius absensi 100 meter</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><h2 id="pageTitle">Beranda Absensi</h2><p>Mockup interaktif dengan data lokal</p></div>
+        <div class="top-profile"><div class="avatar small">MK</div><div><strong>Khafid</strong><span>Aktif</span></div></div>
+      </header>
+
+      <div class="content">
+        <section id="beranda" class="view active">
+          <div class="hero">
+            <div><span class="eyebrow">ABSENSI PESERTA</span><h1>Selamat datang, Khafid 👋</h1><p>Pastikan selfie jelas dan lokasi sesuai sebelum mengirim absensi.</p></div>
+            <div id="todayLabel" class="date-chip"></div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="main-column">
+              <article class="card attendance-card">
+                <div class="card-heading"><div><h3>Absensi Hari Ini</h3><p>Status akan diperbarui otomatis</p></div><span class="live-status">Sistem aktif</span></div>
+                <div class="time-grid">
+                  <div class="time-box"><span>Masuk</span><strong id="checkInTime">--:--</strong></div>
+                  <div class="time-box"><span>Pulang</span><strong id="checkOutTime">--:--</strong></div>
+                  <div class="time-box"><span>Durasi</span><strong id="workDuration">0j 0m</strong></div>
+                </div>
+                <div class="location-strip">
+                  <div><strong id="locationTitle">Lokasi belum diperiksa</strong><span id="locationDetail">Tekan tombol absensi untuk menyalakan GPS</span></div>
+                  <span id="radiusBadge" class="badge warning">GPS belum aktif</span>
+                </div>
+                <div class="attendance-actions">
+                  <button id="checkInButton" class="attendance-button check-in" type="button"><i>↘</i><div><strong>Absen Masuk</strong><span>Selfie dan verifikasi lokasi</span></div></button>
+                  <button id="checkOutButton" class="attendance-button check-out" type="button"><i>↗</i><div><strong>Absen Pulang</strong><span>Selesaikan aktivitas hari ini</span></div></button>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-heading"><div><h3>Aktivitas Terbaru</h3><p>Data dummy ikut berubah setelah absensi</p></div><button id="resetButton" class="secondary-button" type="button">Reset demo</button></div>
+                <div id="recentList" class="history-list"></div>
+              </article>
+            </div>
+
+            <div class="side-column">
+              <article class="card">
+                <div class="card-heading"><div><h3>Ringkasan Bulan Ini</h3><p>Juli 2026</p></div><span class="badge success">88% hadir</span></div>
+                <div class="stat-list">
+                  <div><span>Hari hadir</span><strong>14 hari</strong></div><div><span>Terlambat</span><strong>2 kali</strong></div><div><span>Izin</span><strong>1 hari</strong></div><div><span>Total jam</span><strong>112j 24m</strong></div>
+                </div>
+                <div class="progress"><span></span></div><small class="muted">Target kehadiran bulan ini hampir tercapai.</small>
+              </article>
+              <article class="card">
+                <div class="card-heading"><div><h3>Parameter Kantor</h3><p>Konfigurasi mockup</p></div></div>
+                <div class="stat-list"><div><span>Radius</span><strong>100 meter</strong></div><div><span>Batas masuk</span><strong>08:15 WIB</strong></div><div><span>Mode data</span><strong>Lokal</strong></div></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="riwayat" class="view">
+          <div class="hero compact"><div><span class="eyebrow">REKAP KEHADIRAN</span><h1>Riwayat Absensi</h1><p>Masuk, pulang, durasi, lokasi, dan status.</p></div><button id="downloadCsvButton" class="hero-button" type="button">Unduh CSV</button></div>
+          <article class="card section-card"><div class="filter-row"><input id="searchInput" type="search" placeholder="Cari tanggal atau status"><select id="statusFilter"><option value="semua">Semua status</option><option value="Hadir">Hadir</option><option value="Terlambat">Terlambat</option></select></div><div id="historyList" class="history-list"></div></article>
+        </section>
+
+        <section id="kalender" class="view">
+          <div class="hero compact"><div><span class="eyebrow">KALENDER</span><h1>Kehadiran Juli 2026</h1><p>Hijau hadir, oranye terlambat, abu-abu belum ada data.</p></div></div>
+          <article class="card section-card"><div class="calendar-head"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div id="calendarGrid" class="calendar-grid"></div></article>
+        </section>
+
+        <section id="profil" class="view">
+          <div class="hero compact"><div><span class="eyebrow">PROFIL PESERTA</span><h1>Mohamad Nur Khafid</h1><p>Informasi dummy untuk demonstrasi modul.</p></div></div>
+          <div class="profile-grid"><article class="card profile-card"><div class="profile-avatar">MK</div><h3>Mohamad Nur Khafid</h3><p>Peserta Internship</p><span class="badge success">Akun aktif</span></article><article class="card"><div class="stat-list"><div><span>Divisi</span><strong>Internship / Magang</strong></div><div><span>Kantor</span><strong>OJK DIY</strong></div><div><span>Periode</span><strong>Juli–Desember 2026</strong></div><div><span>Penyimpanan</span><strong>Perangkat lokal</strong></div></div><button id="clearDataButton" class="danger-button full" type="button">Hapus semua data demo</button></article></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi mobile">
+    <button class="active" data-view="beranda"><i>⌂</i><span>Beranda</span></button><button data-view="riwayat"><i>◷</i><span>Riwayat</span></button><button data-view="kalender"><i>▦</i><span>Kalender</span></button><button data-view="profil"><i>◎</i><span>Profil</span></button>
+  </nav>
+
+  <div id="attendanceModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="camera-pane">
+        <button id="closeModalButton" class="floating-button" type="button">Tutup</button><span id="cameraModeLabel" class="camera-label">ABSEN MASUK</span>
+        <div id="cameraPlaceholder" class="camera-placeholder"><div><span>📷</span><strong>Menyiapkan kamera</strong><small>Izinkan akses kamera pada browser</small></div></div>
+        <video id="cameraVideo" autoplay muted playsinline class="hidden"></video><img id="photoPreview" alt="Preview selfie" class="hidden">
+      </div>
+      <div class="verification-pane">
+        <h2 id="modalTitle">Verifikasi Absensi</h2><p>Ambil selfie, periksa GPS, lalu kirim absensi.</p>
+        <div class="verification-grid"><div><span>Waktu</span><strong id="modalTime">-</strong></div><div><span>Akurasi</span><strong id="accuracyValue">-</strong></div><div><span>Jarak</span><strong id="distanceValue">-</strong></div><div><span>Status radius</span><strong id="radiusValue">Memeriksa</strong></div></div>
+        <div id="gpsMessage" class="gps-message">Mengambil lokasi GPS...</div>
+        <div class="modal-actions"><button id="captureButton" class="primary-button full" type="button">Ambil selfie</button><button id="retakeButton" class="secondary-button full hidden" type="button">Ulangi foto</button><button id="submitButton" class="primary-button full hidden" type="button">Kirim absensi</button><button id="simulateLocationButton" class="secondary-button full" type="button">Gunakan lokasi demo dalam radius</button><label class="secondary-button full file-label">Pilih foto fallback<input id="fallbackInput" type="file" accept="image/*" capture="user" hidden></label></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
